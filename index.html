@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استریم زنده کانال ZzZstile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* تمام استایل‌های قبلی به همان شکل باقی می‌مانند */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0a0f;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            background: #12121a;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.5);
+            border: 1px solid #2c2c3a;
+        }
+        .header {
+            background: #1e1e2a;
+            padding: 16px 20px;
+            border-bottom: 1px solid #2c2c3a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .header h1 {
+            color: #fff;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .live-badge {
+            background: #e74c3c;
+            color: white;
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 30px;
+        }
+        .follow-btn {
+            background: linear-gradient(135deg, #1e2a3a, #0f1722);
+            border: 1px solid #f39c12;
+            color: #f39c12;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .follow-btn:hover {
+            background: #f39c12;
+            color: #1e1e2a;
+        }
+        .main-layout {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .video-area {
+            flex: 2;
+            min-width: 260px;
+            background: #000;
+        }
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .right-sidebar {
+            flex: 1;
+            min-width: 280px;
+            background: #0e0e14;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid #2c2c3a;
+        }
+        .custom-chat-section {
+            background: linear-gradient(135deg, #0f1722, #1a2635);
+            margin: 12px;
+            border-radius: 24px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid #f39c12;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            transition: transform 0.2s;
+        }
+        .custom-chat-section:hover {
+            transform: scale(1.01);
+        }
+        .custom-chat-section h3 {
+            color: #f39c12;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .online-count {
+            background: #27ae60;
+            color: white;
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .online-count i {
+            font-size: 0.7rem;
+        }
+        .chat-bubble {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            padding: 12px;
+            border-radius: 60px;
+            color: #1e1e2a;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            border: none;
+            width: 100%;
+            justify-content: center;
+            animation: pulse 1.5s infinite;
+        }
+        .chat-bubble i {
+            font-size: 1.3rem;
+        }
+        .chat-bubble:hover {
+            background: #f39c12;
+            color: #1e1e2a;
+            transform: scale(1.02);
+            animation: none;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(243, 156, 18, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0); }
+        }
+        .chat-note {
+            color: #aaa;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .chat-note i {
+            color: #f39c12;
+        }
+        .chat-section {
+            background: #16161f;
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #2c2c3a;
+        }
+        .chat-button {
+            background: #2c3e50;
+            color: white;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+            font-size: 0.75rem;
+        }
+        .donate-section {
+            background: linear-gradient(135deg, #1e2a3a, #0f1722);
+            border-top: 2px solid #f39c12;
+            padding: 18px;
+        }
+        .donate-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #f39c12;
+            margin-bottom: 12px;
+        }
+        .donate-btn {
+            background: #f39c12;
+            color: #1e1e2a;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .overlay-box {
+            background: #0a0a12;
+            border-radius: 16px;
+            padding: 12px;
+            margin-top: 15px;
+            border: 1px solid #2c2c3a;
+        }
+        .overlay-box h4 {
+            color: #f39c12;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .overlay-frame {
+            width: 100%;
+            height: 160px;
+            border: none;
+            border-radius: 12px;
+            background: #000;
+        }
+        .donors-list {
+            background: #0a0a12;
+            border-radius: 16px;
+            padding: 12px;
+            max-height: 220px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        .donor-item {
+            background: #1e1e2a;
+            margin-bottom: 8px;
+            padding: 8px;
+            border-radius: 12px;
+            border-right: 3px solid #f39c12;
+            font-size: 0.8rem;
+        }
+        .donor-name { color: #fff; font-weight: bold; }
+        .donor-amount { color: #f39c12; font-size: 0.7rem; }
+        .donor-message { color: #aaa; font-size: 0.65rem; margin-top: 4px; }
+        .footer {
+            padding: 12px;
+            text-align: center;
+            color: #7a7a8a;
+            font-size: 0.7rem;
+            background: #12121a;
+            border-top: 1px solid #2c2c3a;
+        }
+        .channel-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: #1e1e2a;
+            padding: 8px 16px;
+            border-radius: 40px;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            white-space: nowrap;
+        }
+        .channel-notification a {
+            color: #1e1e2a;
+            background: white;
+            padding: 4px 10px;
+            border-radius: 40px;
+            text-decoration: none;
+            margin-right: 8px;
+            font-size: 0.7rem;
+        }
+        .channel-notification button {
+            background: rgba(0,0,0,0.2);
+            border: none;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .donation-toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 16px;
+            z-index: 1100;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        @media (max-width: 768px) {
+            .right-sidebar { border-left: none; border-top: 1px solid #2c2c3a; }
+            .channel-notification { white-space: normal; width: auto; max-width: 90%; bottom: 10px; left: 10px; }
+            .donation-toast { bottom: 10px; right: 10px; left: auto; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📺 استریم زنده <span class="live-badge">🔴 LIVE</span></h1>
+        <a href="https://www.aparat.com/ZzZ0stile" class="follow-btn" target="_blank">
+            <i class="fab fa-aparat"></i> دنبال کردن کانال
+        </a>
+    </div>
+
+    <div class="main-layout">
+        <div class="video-area">
+            <div class="video-wrapper">
+                <iframe src="https://www.aparat.com/embed/live/ZzZ0stile" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="right-sidebar">
+            <div class="custom-chat-section">
+                <h3><i class="fas fa-users"></i> گفتگوی گروهی زنده</h3>
+                <div class="online-count" id="onlineCount">
+                    <i class="fas fa-circle" style="color: #2ecc71; font-size: 0.6rem;"></i> 
+                    <span id="onlineNumber">3</span> نفر آنلاین
+                </div>
+                <button id="openChatBtn" class="chat-bubble">
+                    <i class="fas fa-comment-dots"></i> ورود به گفتگو
+                </button>
+                <div class="chat-note">
+                    <i class="fas fa-smile-wink"></i> الان بیش از ۲ نفر اینجان -- بیا تو جمع ما
+                </div>
+            </div>
+
+            <div class="chat-section">
+                <a href="https://www.aparat.com/ZzZ0stile/live" class="chat-button" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> چت آپارات (صفحه جدا)
+                </a>
+                <div style="color:#666; font-size:0.65rem; margin-top:5px;">برای چت عمومی آپارات</div>
+            </div>
+
+            <div class="donate-section">
+                <div class="donate-title">❤️ حمایت مالی (دونیت)</div>
+                <a href="https://daramet.com/ZzZstile" class="donate-btn" target="_blank">
+                    <i class="fas fa-heart"></i> حمایت از طریق دارمت
+                </a>
+
+                <div class="overlay-box">
+                    <h4><i class="fas fa-chalkboard"></i> دونیت‌های لحظه‌ای</h4>
+                    <iframe class="overlay-frame" 
+                            src="https://panel.daramet.com/core/overlay.php?rule=c&t=mqg0+Vs+J0Whrxky6JKiUA==" 
+                            frameborder="0" scrolling="no">
+                    </iframe>
+                </div>
+
+                <div class="donors-list">
+                    <h4>✨ آخرین حامیان</h4>
+                    <div id="donorsContainer">در حال بارگیری...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        🎬 پخش زنده از آپارات | گفتگوی گروهی، حمایت‌کنندگان عزیز نامتان نمایش داده می‌شود
+    </div>
+</div>
+
+<div id="donationToast" class="donation-toast" style="display: none;">
+    <i class="fas fa-gift"></i> <span id="toastMessage"></span>
+</div>
+
+<div id="channelNotify" class="channel-notification">
+    <span>🔔</span> کانال آپارات:
+    <a href="https://www.aparat.com/ZzZ0stile" target="_blank">ZzZstile</a>
+    <button onclick="hideNotification()">✖</button>
+</div>
+
+<script>
+    // ========== تگ مدیر در چت Tawk.to ==========
+    // 🔴 نام خود را اینجا وارد کنید (دقیقاً همان نامی که در Tawk.to دارید)
+    var ADMIN_NAME = "YourName"; // 👈 "YourName" را به نام خود تغییر دهید
+
+    // تنظیم اولیه Tawk_API قبل از بارگذاری
+    window.Tawk_API = window.Tawk_API || {};
+    window.Tawk_API.onLoad = function() {
+        var observer = new MutationObserver(function(mutations) {
+            document.querySelectorAll('.msg-agent .msg-username').forEach(function(usernameElement) {
+                var agentName = usernameElement.innerText.trim();
+                if (agentName === ADMIN_NAME && !usernameElement.querySelector('.admin-badge')) {
+                    var badge = document.createElement('span');
+                    badge.innerText = 'مدیر';
+                    badge.className = 'admin-badge';
+                    badge.style.cssText = 'background-color: #f39c12; color: #1e1e2a; font-size: 0.7rem; font-weight: bold; padding: 2px 8px; border-radius: 20px; margin-right: 8px; display: inline-block;';
+                    usernameElement.appendChild(badge);
+                }
+            });
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+    };
+
+    // ========== سایر اسکریپت‌ها (API دارمت، نوتیف، ...) ==========
+    const API_KEY = "146566c4aee0ccc22a1b68b0fcd4a4313c56fdb1ba137a2b6b2eab1ef909f69a";
+    const TARGET_URL = "https://daramet.com/api/LastDonates";
+    const PROXY = "https://corsproxy.io/?";
+
+    let lastDonationId = null;
+    let toastTimeout = null;
+
+    async function fetchDonors() {
+        const container = document.getElementById("donorsContainer");
+        if (!container) return;
+        container.innerHTML = '<div style="color: #aaa;">در حال دریافت حامیان...</div>';
+        try {
+            const proxyUrl = PROXY + encodeURIComponent(TARGET_URL);
+            const response = await fetch(proxyUrl, { headers: { "Authorization": API_KEY } });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            let donates = Array.isArray(data) ? data : (data.donates || data.data || []);
+            if (!donates.length) {
+                container.innerHTML = '<div style="color: #aaa;">هنوز حمایتی انجام نشده است.</div>';
+                return;
+            }
+            const latest = donates[0];
+            const newId = latest.id || latest.date || JSON.stringify(latest);
+            if (lastDonationId !== null && newId !== lastDonationId) {
+                let name = latest.name || latest.fullname || "حامی";
+                let amount = latest.amount ? Number(latest.amount).toLocaleString() + " تومان" : "";
+                let msg = latest.message || "";
+                let toastText = `❤️ ${escapeHtml(name)} با مبلغ ${amount} حمایت کرد!`;
+                if (msg) toastText += ` 📝 ${escapeHtml(msg)}`;
+                showDonationToast(toastText);
+            }
+            lastDonationId = newId;
+
+            let html = '';
+            for (let d of donates.slice(0, 10)) {
+                let name = d.name || d.fullname || "ناشناس";
+                let amount = d.amount ? Number(d.amount).toLocaleString() + " تومان" : "";
+                let msg = d.message || "";
+                html += `<div class="donor-item">
+                            <div class="donor-name">${escapeHtml(name)}</div>
+                            ${amount ? `<div class="donor-amount">💰 ${amount}</div>` : ''}
+                            ${msg ? `<div class="donor-message">📝 ${escapeHtml(msg)}</div>` : ''}
+                         </div>`;
+            }
+            container.innerHTML = html;
+        } catch (err) {
+            console.error(err);
+            container.innerHTML = '<div style="color: #ff6b6b;">خطا در دریافت حامیان</div>';
+        }
+    }
+
+    function showDonationToast(message) {
+        const toast = document.getElementById("donationToast");
+        const toastMsg = document.getElementById("toastMessage");
+        if (!toast) return;
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastMsg.innerHTML = message;
+        toast.style.display = "flex";
+        toast.classList.remove("toast-hide");
+        toastTimeout = setTimeout(() => {
+            toast.style.opacity = "0";
+            setTimeout(() => { toast.style.display = "none"; toast.style.opacity = "1"; }, 300);
+        }, 3000);
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function setRandomOnlineCount() {
+        const onlineSpan = document.getElementById("onlineNumber");
+        if (onlineSpan) {
+            const randomCount = Math.floor(Math.random() * 6) + 2;
+            onlineSpan.innerText = randomCount;
+        }
+    }
+
+    let hideTimeout = null;
+    const notifyDiv = document.getElementById('channelNotify');
+    function showNotification() {
+        if (!notifyDiv) return;
+        if (hideTimeout) clearTimeout(hideTimeout);
+        notifyDiv.style.display = 'flex';
+        hideTimeout = setTimeout(() => { notifyDiv.style.display = 'none'; }, 12000);
+    }
+    function hideNotification() { 
+        if (hideTimeout) clearTimeout(hideTimeout); 
+        notifyDiv.style.display = 'none'; 
+    }
+
+    document.getElementById("openChatBtn")?.addEventListener("click", function() {
+        if (typeof Tawk_API !== 'undefined' && Tawk_API.toggle) {
+            Tawk_API.toggle();
+        } else {
+            alert("چت در حال آماده‌سازی است، یک لحظه صبر کنید...");
+        }
+    });
+
+    setRandomOnlineCount();
+    fetchDonors();
+    setInterval(fetchDonors, 30000);
+    setInterval(showNotification, 300000);
+    setTimeout(() => showNotification(), 5000);
+</script>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6a25a6892a60101c306f2c56/default';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+
+</body>
+</html>
